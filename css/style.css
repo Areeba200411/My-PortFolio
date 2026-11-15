@@ -2278,3 +2278,45 @@ footer {
     }
 
 }
+
+/* ========================================
+   22. VIEW ALL SKILLS BUTTON
+======================================== */
+
+.skills-button-container {
+    justify-content: center;
+    align-items: center;
+    margin-top: 28px;
+}
+
+.skills-button-container .skills-page-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 28px;
+    min-width: 195px;
+    border: 1px solid var(--teal);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--teal);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.skills-button-container .skills-page-btn:hover {
+    background: var(--teal);
+    color: var(--bg);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(0, 229, 204, 0.2);
+}
+
+.skills-page-btn i {
+    transition: transform 0.3s ease;
+}
+
+.skills-page-btn:hover i {
+    transform: translateX(5px);
+}

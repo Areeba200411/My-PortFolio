@@ -5,75 +5,119 @@ const chatbotClose = document.getElementById("chatbotClose");
 const chatbotMessages = document.getElementById("chatbotMessages");
 const chatbotForm = document.getElementById("chatbotForm");
 const chatbotInput = document.getElementById("chatbotInput");
-const portfolioAnswers = [
-    {
-        keywords: ["skill", "technology", "programming", "language", "tech stack"],
-        answer: "Areeba's portfolio lists Python, C++, JavaScript, SQL, HTML, CSS, React, Node.js, Express.js, MySQL, MongoDB, Pandas, NumPy, Scikit-learn, Git, and GitHub. Please check her Skills section for the latest details."
-    },
-    {
-        keywords: ["project", "work", "built", "portfolio"],
-        answer: "Areeba has worked on a personal portfolio website, an Online Payment Fraud Detection System using machine learning, and web development projects. Explore the Projects section of her portfolio for more information."
-    },
-    {
-        keywords: ["education", "degree", "university", "study", "student", "cgpa"],
-        answer: "Areeba is a BS Computer Science student at UMT, with expected graduation in 2027. Visit the About section for her education details."
-    },
-    {
-        keywords: ["contact", "email", "reach", "hire", "message"],
-        answer: "You can contact Areeba through the Contact page on this portfolio. Look there for her available contact details."
-    },
-    {
-        keywords: ["who are you", "about areeba", "introduce", "about her"],
-        answer: "Areeba Sharif is a Computer Science student interested in web development and AI. Explore the About and Projects sections to learn more about her."
-    }
-];
+const chatbotSend = chatbotForm.querySelector("button");
 
+let isWaitingForReply = false;
+
+// Scroll to the latest message
+function scrollToLatestMessage() {
+    requestAnimationFrame(() => {
+        chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+    });
+}
+
+// Open chatbot
 function openChatbot() {
     chatbotPanel.classList.add("open");
     chatbotToggle.setAttribute("aria-expanded", "true");
+
+    scrollToLatestMessage();
     chatbotInput.focus();
 }
 
+// Close chatbot
 function closeChatbot() {
     chatbotPanel.classList.remove("open");
     chatbotToggle.setAttribute("aria-expanded", "false");
+
     chatbotToggle.focus();
 }
 
+// Add message in conversation order
 function addMessage(text, sender) {
     const message = document.createElement("div");
+
     message.className = `chatbot-message ${sender}`;
     message.textContent = text;
+
+    // Explicit alignment
+    message.style.textAlign = "left";
+    message.style.alignSelf =
+        sender === "user" ? "flex-end" : "flex-start";
+
+    // Always append after the previous message
     chatbotMessages.appendChild(message);
-    chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+
+    scrollToLatestMessage();
+
+    return message;
 }
 
-function getPortfolioAnswer(question) {
-    const normalizedQuestion = question.toLowerCase();
+// Enable and disable chat controls
+function setChatDisabled(disabled) {
+    chatbotInput.disabled = disabled;
+    chatbotSend.disabled = disabled;
 
-    const match = portfolioAnswers.find(item =>
-        item.keywords.some(keyword => normalizedQuestion.includes(keyword))
-    );
-
-    if (match) {
-        return match.answer;
-    }
-
-    return "I can help with questions about Areeba's skills, projects, education, and contact details. Try asking about one of these topics!";
+    document.querySelectorAll(".chatbot-suggestions button")
+        .forEach(button => {
+            button.disabled = disabled;
+        });
 }
 
-function askQuestion(question) {
+// Send question to Gemini
+async function askQuestion(question) {
     const cleanedQuestion = question.trim();
 
-    if (!cleanedQuestion) return;
+    if (!cleanedQuestion || isWaitingForReply) {
+        return;
+    }
 
+    isWaitingForReply = true;
+    setChatDisabled(true);
+
+    // 1. Display visitor question
     addMessage(cleanedQuestion, "user");
 
-    const answer = getPortfolioAnswer(cleanedQuestion);
+    // 2. Display loading message after visitor question
+    const loadingMessage = addMessage("Thinking...", "bot");
 
-    addMessage(answer, "bot");
+    try {
+        const response = await fetch("http://localhost:3000/api/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                question: cleanedQuestion
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "Something went wrong.");
+        }
+
+        // 3. Replace loading message with AI answer
+        loadingMessage.textContent =
+            data.answer || "Sorry, I could not generate an answer.";
+
+    } catch (error) {
+        console.error("Chatbot error:", error);
+
+        loadingMessage.textContent =
+            "Sorry, I couldn't connect to the AI assistant. Please try again.";
+
+    } finally {
+        isWaitingForReply = false;
+        setChatDisabled(false);
+
+        scrollToLatestMessage();
+        chatbotInput.focus();
+    }
 }
 
+// Open and close events
 chatbotToggle.addEventListener("click", () => {
     if (chatbotPanel.classList.contains("open")) {
         closeChatbot();
@@ -84,15 +128,26 @@ chatbotToggle.addEventListener("click", () => {
 
 chatbotClose.addEventListener("click", closeChatbot);
 
+// Submit typed question
 chatbotForm.addEventListener("submit", event => {
     event.preventDefault();
-    askQuestion(chatbotInput.value);
+
+    if (isWaitingForReply) return;
+
+    const question = chatbotInput.value.trim();
+
+    if (!question) return;
+
     chatbotInput.value = "";
-    chatbotInput.focus();
+    askQuestion(question);
 });
 
-document.querySelectorAll(".chatbot-suggestions button").forEach(button => {
-    button.addEventListener("click", () => {
-        askQuestion(button.dataset.question);
+// Suggested questions
+document.querySelectorAll(".chatbot-suggestions button")
+    .forEach(button => {
+        button.addEventListener("click", () => {
+            if (isWaitingForReply) return;
+
+            askQuestion(button.dataset.question);
+        });
     });
-});
