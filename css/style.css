@@ -2320,3 +2320,6 @@ footer {
 .skills-page-btn:hover i {
     transform: translateX(5px);
 }
+.github-section > .btn {
+    margin-top: 25px;
+}

@@ -1,3 +1,4 @@
+
 // ========================================
 // GITHUB PROJECTS INTEGRATION
 // ========================================
@@ -14,7 +15,7 @@ async function loadGitHubProjects() {
         status.textContent = "Loading GitHub projects...";
 
         const response = await fetch(
-            "https://api.github.com/users/Areeba200411/repos?sort=updated&per_page=10"
+            "https://api.github.com/users/Areeba-Sharif/repos?sort=updated&per_page=100"
         );
 
         if (!response.ok) {
@@ -28,12 +29,24 @@ async function loadGitHubProjects() {
             return;
         }
 
+        // Remove existing automatically generated cards
         projectsContainer.innerHTML = "";
 
-        repositories.forEach(repo => {
+        repositories.forEach((repo, index) => {
 
             const card = document.createElement("article");
             card.className = "project-card";
+
+            const icon = document.createElement("div");
+            icon.className = "project-icon";
+
+            const number = document.createElement("span");
+            number.textContent = String(index + 1).padStart(2, "0");
+
+            icon.appendChild(number);
+
+            const content = document.createElement("div");
+            content.className = "project-content";
 
             const title = document.createElement("h2");
             title.textContent = repo.name;
@@ -54,13 +67,15 @@ async function loadGitHubProjects() {
             link.className = "project-link";
             link.textContent = "View on GitHub →";
 
-            card.append(title, description, language, link);
+            content.append(title, description, language, link);
+            card.append(icon, content);
 
             projectsContainer.appendChild(card);
 
         });
 
-        status.textContent = "Latest public GitHub repositories";
+        status.textContent =
+            "Showing public repositories from Areeba-Sharif.";
 
     } catch (error) {
 

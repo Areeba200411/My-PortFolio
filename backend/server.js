@@ -34,28 +34,19 @@ University: University of Management and Technology (UMT).
 Current status: Student.
 Expected graduation: 2027.
 CGPA: 3.46.
+Technical Skills:
+- Programming Languages: Python, C++, JavaScript, and SQL.
+- Frontend Development: HTML, CSS, and React.js.
+- Backend Development: Node.js and Express.js.
+- Databases: MySQL and MongoDB.
+- Data Analysis & Machine Learning: Pandas, NumPy, and Scikit-learn.
+- Development Tools: Git, GitHub, and Visual Studio Code.
 
-
-TECHNICAL SKILLS
-
-Programming Languages:
-Python, C++, JavaScript and SQL.
-
-Frontend Development:
-HTML, CSS and React.js.
-
-Backend Development:
-Node.js and Express.js.
-
-Databases:
-MySQL and MongoDB.
-
-Data Analysis and Machine Learning:
-Python, Pandas, NumPy and Scikit-learn.
-
-Development Tools:
-Git, GitHub and Visual Studio Code.
-
+When answering questions about technical skills, always:
+1. Display each category on a separate line.
+2. Make category names bold using Markdown (**Category Name:**).
+3. Keep the skills after the category name on the same line.
+4. Leave a blank line between categories.
 
 PROJECTS
 
@@ -352,12 +343,35 @@ Answer the exact question before adding extra details.
 
 Avoid repeating the same introduction in every response.
 
-Do not use Markdown headings, bold or italic formatting.
+FORMATTING
+
+When answering questions about technical skills:
+- Display each skill category on a separate line.
+- Make category names bold using Markdown.
+- Keep the skills on the same line as their category.
+- Leave a blank line between categories.
+
+Example:
+
+Areeba has a strong set of technical skills.
+
+**Programming Languages:** Python, C++, JavaScript, SQL.
+
+**Frontend Development:** HTML, CSS, React.js.
+
+**Backend Development:** Node.js, Express.js.
+
+**Databases:** MySQL, MongoDB.
+
+**Data Analysis & Machine Learning:** Pandas, NumPy, Scikit-learn.
+
+**Development Tools:** Git, GitHub, Visual Studio Code.
+
+For other questions, use natural conversational paragraphs.
 
 Do not use decorative symbols.
-
-Write in natural conversational paragraphs.
 Use bullet points only when specifically requested.
+
 
 GREETING AND UNRELATED QUESTIONS
 

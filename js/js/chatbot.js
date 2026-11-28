@@ -16,6 +16,43 @@ function scrollToLatestMessage() {
     });
 }
 
+// Convert basic Markdown to safe HTML
+
+function formatBotMessage(text) {
+
+    const lines = text.split("\n");
+
+    return lines
+        .map(line => {
+
+            // Escape HTML characters
+            let safeLine = line.replace(/[&<>"']/g, character => {
+                const entities = {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#039;"
+                };
+
+                return entities[character];
+            });
+
+            // Convert Markdown bold into HTML bold
+            safeLine = safeLine.replace(
+                /\*\*(.*?)\*\*/g,
+                "<strong>$1</strong>"
+            );
+
+            // Keep empty lines from creating extra gaps
+            return safeLine || null;
+
+        })
+        .filter(line => line !== null)
+        .join("<br>");
+}
+
+
 // Open chatbot
 function openChatbot() {
     chatbotPanel.classList.add("open");
@@ -38,7 +75,12 @@ function addMessage(text, sender) {
     const message = document.createElement("div");
 
     message.className = `chatbot-message ${sender}`;
-    message.textContent = text;
+
+    if (sender === "bot") {
+        message.innerHTML = formatBotMessage(text);
+    } else {
+        message.textContent = text;
+    }
 
     // Explicit alignment
     message.style.textAlign = "left";
@@ -98,9 +140,10 @@ async function askQuestion(question) {
             throw new Error(data.error || "Something went wrong.");
         }
 
-        // 3. Replace loading message with AI answer
-        loadingMessage.textContent =
-            data.answer || "Sorry, I could not generate an answer.";
+        // 3. Display formatted AI answer
+        loadingMessage.innerHTML = formatBotMessage(
+            data.answer || "Sorry, I could not generate an answer."
+        );
 
     } catch (error) {
         console.error("Chatbot error:", error);
