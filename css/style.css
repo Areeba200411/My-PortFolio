@@ -2323,3 +2323,27 @@ footer {
 .github-section > .btn {
     margin-top: 25px;
 }
+#weather-widget {
+  display: none;
+}
+
+#weather-widget.show {
+  display: block;
+}
+.navbar {
+  position: relative; /* use your actual nav class */
+}
+
+#weather-widget {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 420px);
+  z-index: 1000;
+}
+
+#weather-widget.show {
+  display: block;
+}
