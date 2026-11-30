@@ -1,5 +1,4 @@
 
-const { GoogleGenAI } = require("@google/genai");
 
 const portfolioContext = `
 PERSONAL INFORMATION
@@ -264,9 +263,11 @@ exports.handler = async (event) => {
             };
         }
 
+        const { GoogleGenAI } = await import("@google/genai");
+
         const ai = new GoogleGenAI({
-            apiKey: process.env.AI_API_KEY
-        });
+    apiKey: process.env.AI_API_KEY
+});
 
         const response = await ai.models.generateContent({
             model: "gemini-3.5-flash-lite",
