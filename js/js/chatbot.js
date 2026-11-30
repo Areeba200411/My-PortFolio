@@ -124,7 +124,7 @@ async function askQuestion(question) {
     const loadingMessage = addMessage("Thinking...", "bot");
 
     try {
-        const response = await fetch("http://localhost:3000/api/chat", {
+       const response = await fetch("/.netlify/functions/chat", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
